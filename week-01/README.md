@@ -1,10 +1,10 @@
 # Week 1: JavaScript foundations for React
 
-41 problems. [Back to the course](../README.md)
+45 problems. [Back to the course](../README.md)
 
 | Lesson | Topic | Problems | | |
 |---|---|---|---|---|
-| 1 | let/const vs var, scope & hoisting | 1 | [Problems](01-scope-and-hoisting/problems.md) | [Solutions](01-scope-and-hoisting/solutions.md) |
+| 1 | let/const vs var, scope & hoisting | 5 | [Problems](01-scope-and-hoisting/problems.md) | [Solutions](01-scope-and-hoisting/solutions.md) |
 | 2 | Arrow functions & default parameters | 3 | [Problems](02-arrow-functions/problems.md) | [Solutions](02-arrow-functions/solutions.md) |
 | 3 | Closures & lexical scope | 1 | [Problems](03-closures/problems.md) | [Solutions](03-closures/solutions.md) |
 | 4 | The this keyword | 1 | [Problems](04-this-keyword/problems.md) | [Solutions](04-this-keyword/solutions.md) |
