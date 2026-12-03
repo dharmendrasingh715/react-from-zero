@@ -50,3 +50,63 @@ createRequest('/a');                         // retries 3, timeout 3000
 createRequest('/a', { retries: undefined }); // default used: 3
 createRequest('/a', { retries: null });      // null kept, timeout 0
 ```
+
+## 4. Use lexical `this` in a callback
+
+Output:
+
+```text
+5
+```
+
+Keep `add` as a method so its `this` refers to `counter`. The arrow callback inherits that `this`, so the explicit `thisArg` is no longer needed.
+
+```js
+const counter = {
+  total: 0,
+  add(values) {
+    values.forEach((value) => {
+      this.total += value;
+    });
+  },
+};
+
+counter.add([2, 3]);
+console.log(counter.total);
+```
+
+## 5. Fix an arrow function that returns `undefined`
+
+As written, both calls log `undefined`: the braces make this a block-bodied arrow, and the conditional's result is not returned.
+
+Use an expression body:
+
+```js
+const labelScore = (score) => (score >= 50 ? "pass" : "retry");
+```
+
+Or keep the block body and return from each branch:
+
+```js
+const labelScore = (score) => {
+  if (score >= 50) {
+    return "pass";
+  }
+  return "retry";
+};
+```
+
+The calls then log `pass` and `retry`.
+
+## 6. Use a default arrow callback
+
+```js
+const transformAll = (values, transform = (value) => value.trim()) =>
+  values.map(transform);
+
+console.log(transformAll(["  red ", " blue  "])); // ["red", "blue"]
+console.log(transformAll(["red", "blue"], (value) => value.toUpperCase())); // ["RED", "BLUE"]
+console.log(transformAll([" red "], undefined)); // ["red"]
+```
+
+The default callback trims each string. A supplied callback replaces that default, while explicitly passing `undefined` uses the default as well.

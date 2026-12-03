@@ -52,3 +52,48 @@ function createRequest(
   // …
 }
 ```
+
+## 4. Use lexical `this` in a callback
+
+Rewrite the `forEach` callback as an arrow function and remove the explicit `thisArg`. Explain why `add` should remain a method, and predict the final output.
+
+```js
+const counter = {
+  total: 0,
+  add(values) {
+    values.forEach(function (value) {
+      this.total += value;
+    }, this);
+  },
+};
+
+counter.add([2, 3]);
+console.log(counter.total);
+```
+
+## 5. Fix an arrow function that returns `undefined`
+
+Predict the output, then fix `labelScore` so it returns `"pass"` for scores of 50 or more and `"retry"` otherwise. Use either an expression body or explicit `return` statements.
+
+```js
+const labelScore = (score) => {
+  score >= 50 ? "pass" : "retry";
+};
+
+console.log(labelScore(72));
+console.log(labelScore(30));
+```
+
+## 6. Use a default arrow callback
+
+Complete `transformAll` so it applies `transform` to every value. By default, trim each string. Predict the output for each call.
+
+```js
+const transformAll = (values, transform = (value) => value.trim()) => {
+  // …
+};
+
+console.log(transformAll(["  red ", " blue  "]));
+console.log(transformAll(["red", "blue"], (value) => value.toUpperCase()));
+console.log(transformAll([" red "], undefined));
+```
